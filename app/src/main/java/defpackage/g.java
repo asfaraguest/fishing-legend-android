@@ -1,9 +1,9 @@
 package defpackage;
 
 import java.io.InputStream;
-import javax.microedition.media.Manager;
-import javax.microedition.media.Player;
-import javax.microedition.media.control.VolumeControl;
+import com.fishinglegend.j2me.media.Manager;
+import com.fishinglegend.j2me.media.Player;
+import com.fishinglegend.j2me.media.control.VolumeControl;
 
 /* JADX INFO: loaded from: media_1797144881250_c5eabd6d.jar:g.class */
 public final class g extends Thread {
@@ -85,19 +85,19 @@ public final class g extends Thread {
                 }
             }
             try {
+                Player playerToStart = null;
+                boolean shouldLoop = false;
                 synchronized (this) {
-                    try {
-                        this.b = false;
-                        if (this.a != null) {
-                            this.a.setLoopCount(this.c ? -1 : 1);
-                            this.a.prefetch();
-                            this.a.start();
-                        }
-                    } catch (Throwable th) {
-                        throw th;
-                    }
+                    this.b = false;
+                    playerToStart = this.a;
+                    shouldLoop = this.c;
                 }
-            } catch (Exception unused2) {
+                if (playerToStart != null) {
+                    playerToStart.setLoopCount(shouldLoop ? -1 : 1);
+                    playerToStart.prefetch();
+                    playerToStart.start();
+                }
+            } catch (Throwable unused2) {
             }
         }
     }

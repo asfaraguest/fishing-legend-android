@@ -6,8 +6,8 @@ import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.InputStream;
 import java.util.Vector;
-import javax.microedition.lcdui.Graphics;
-import javax.microedition.lcdui.Image;
+import com.fishinglegend.j2me.lcdui.Graphics;
+import com.fishinglegend.j2me.lcdui.Image;
 
 /* JADX INFO: loaded from: media_1797144881250_c5eabd6d.jar:d.class */
 public final class d extends a {
@@ -1379,10 +1379,12 @@ public final class d extends a {
                         return;
                     }
                 }
-                f74e[0] = null;
-                f74e[1] = null;
-                f74e[2] = null;
-                f74e = null;
+                if (f74e != null) {
+                    f74e[0] = null;
+                    f74e[1] = null;
+                    f74e[2] = null;
+                    f74e = null;
+                }
                 if (!defpackage.c.f43j || defpackage.c.f44d.length() < 3) {
                     this.f53c = a(c(853), T - 20, 0);
                     ai = 2;
@@ -1440,19 +1442,25 @@ public final class d extends a {
         if (ai == -2) {
             graphics.setColor(16777215);
             graphics.fillRect(0, 0, T, defpackage.c.g);
-            graphics.drawImage(f74e[2], V, W, 3);
+            if (f74e != null && f74e[2] != null) {
+                graphics.drawImage(f74e[2], V, W, 3);
+            }
             return;
         }
         if (ai == -1) {
             graphics.setColor(16777215);
             graphics.fillRect(0, 0, T, defpackage.c.g);
-            graphics.drawImage(f74e[1], V + 10, W, 3);
+            if (f74e != null && f74e[1] != null) {
+                graphics.drawImage(f74e[1], V + 10, W, 3);
+            }
             return;
         }
         if (ai == 0) {
             graphics.setColor(16777215);
             graphics.fillRect(0, 0, T, defpackage.c.g);
-            graphics.drawImage(f74e[0], V, W, 3);
+            if (f74e != null && f74e[0] != null) {
+                graphics.drawImage(f74e[0], V, W, 3);
+            }
             return;
         }
         if (ai == 1) {
@@ -1466,8 +1474,10 @@ public final class d extends a {
         if (ai == 2) {
             graphics.setColor(0);
             graphics.fillRect(0, 0, T, defpackage.c.g);
-            for (int i = 0; i < this.f53c.length; i++) {
-                defpackage.i.a(graphics, this.f53c[i], V, (W - 10) + (i * 15), 17, 0);
+            if (this.f53c != null) {
+                for (int i = 0; i < this.f53c.length; i++) {
+                    defpackage.i.a(graphics, this.f53c[i], V, (W - 10) + (i * 15), 17, 0);
+                }
             }
             defpackage.a.a.a(graphics, 3, 0, true);
             defpackage.a.a.a(graphics, 4, 2, false);
@@ -1508,6 +1518,9 @@ public final class d extends a {
     }
 
     private void e(Graphics graphics) {
+        graphics.setColor(16, 32, 99);
+        graphics.fillRect(0, 0, T, U);
+        int topY = Math.max(0, (U - 240) >> 1);
         switch (q) {
             case 1:
             case 2:
@@ -1517,20 +1530,20 @@ public final class d extends a {
                     f64s++;
                 }
                 if (q == 3) {
-                    graphics.drawImage(f54c, V, 0, 17);
+                    graphics.drawImage(f54c, V, topY, 17);
                 }
                 if (q == 3) {
                     f65t = (f65t + 1) % 3;
                     if (f65t != 0) {
-                        defpackage.i.a(graphics, f63b, V, U - (W / 3), 17, 0);
+                        defpackage.i.a(graphics, f63b, V, U - 24, 17, 0);
                     }
                 }
                 break;
             case 4:
                 for (int i = 0; i < f55b.length; i++) {
-                    graphics.drawImage(f55b[i], 0, i * 40, 20);
+                    graphics.drawImage(f55b[i], 0, topY + (i * 40), 20);
                 }
-                if (f66e) {
+                if (f66e && this.f53c != null) {
                     for (int i2 = 0; i2 < this.f53c.length; i2++) {
                         if (i2 == r) {
                             graphics.setColor(33, 56, 140);
@@ -2184,6 +2197,8 @@ public final class d extends a {
     }
 
     private void g(Graphics graphics) {
+        graphics.setColor(1056864);
+        graphics.fillRect(0, 0, T, U);
         defpackage.c.b = 7;
         int i = this.as;
         int i2 = U - this.ar;
@@ -2197,9 +2212,11 @@ public final class d extends a {
         graphics.setColor(1056864);
         graphics.fillRect(0, this.av, T, U - this.av);
         graphics.setClip(0, this.av, T, U - this.av);
-        for (int i4 = this.au; i4 < this.au + this.at && i4 < this.f84e.length && i < i2; i4++) {
-            defpackage.i.a(graphics, this.f84e[i4], V, i + 3, 17, 0);
-            i += this.ar;
+        if (this.f84e != null) {
+            for (int i4 = this.au; i4 < this.au + this.at && i4 < this.f84e.length && i < i2; i4++) {
+                defpackage.i.a(graphics, this.f84e[i4], V, i + 3, 17, 0);
+                i += this.ar;
+            }
         }
     }
 
@@ -2392,15 +2409,25 @@ public final class d extends a {
     }
 
     private void h(Graphics graphics) {
-        for (int i = 0; i < f87f.length; i++) {
-            graphics.drawImage(f87f[i], 0, i * 40, 20);
+        graphics.setColor(16, 32, 99);
+        graphics.fillRect(0, 0, T, U);
+        int villageTop = Math.max(0, (U - 228) >> 1);
+        int villageBottom = villageTop + 228;
+        if (villageTop > 0) {
+            graphics.setColor(79, 168, 232);
+            graphics.fillRect(0, 0, T, villageTop);
+        }
+        if (f87f != null) {
+            for (int i = 0; i < f87f.length; i++) {
+                graphics.drawImage(f87f[i], 0, villageTop + (i * 40), 20);
+            }
         }
         if (aA == 1) {
-            graphics.drawImage(f88g, ax + this.f91b[aA][az][2], ay + this.f91b[aA][az][3] + f88g.getHeight(), 33);
+            graphics.drawImage(f88g, ax + this.f91b[aA][az][2], (ay - U + villageBottom) + this.f91b[aA][az][3] + f88g.getHeight(), 33);
         }
         for (int i2 = 0; i2 < 5; i2++) {
             if (this.f51a[i2 + (aA * 5)] >= 1) {
-                graphics.drawImage(f89g[this.f51a[i2 + (aA * 5)] - 1], this.f91b[aA][i2][0], (U + this.f91b[aA][i2][1]) - (((defpackage.c.d % 4) >> 1) << 1), 33);
+                graphics.drawImage(f89g[this.f51a[i2 + (aA * 5)] - 1], this.f91b[aA][i2][0], (villageBottom + this.f91b[aA][i2][1]) - (((defpackage.c.d % 4) >> 1) << 1), 33);
             }
         }
         int iA = defpackage.a.m7a(this.f90f[az], 0);
@@ -2415,8 +2442,8 @@ public final class d extends a {
             } else if (i4 < 0) {
                 i4 = 0;
             }
-            a(graphics, i4, (U + this.f91b[aA][az][3]) - 10, iA + 10, 20);
-            defpackage.i.a(graphics, this.f90f[az], i4 + (iA >> 1) + 5, ((U + this.f91b[aA][az][3]) - (defpackage.i.c >> 1)) - 1, 17, 0);
+            a(graphics, i4, (villageBottom + this.f91b[aA][az][3]) - 10, iA + 10, 20);
+            defpackage.i.a(graphics, this.f90f[az], i4 + (iA >> 1) + 5, ((villageBottom + this.f91b[aA][az][3]) - (defpackage.i.c >> 1)) - 1, 17, 0);
         }
         b(graphics, U - 10);
         a(graphics, true);
@@ -3648,7 +3675,8 @@ public final class d extends a {
     }
 
     private void l(Graphics graphics) {
-        for (int i = 0; i < 93; i += 10) {
+        int waterExtend = Math.max(93, U - 183);
+        for (int i = 0; i < waterExtend; i += 10) {
             graphics.setClip(0, 183 + i, T, 10);
             graphics.drawImage(f124j[0], 0, 53 + i, 20);
         }
@@ -6543,7 +6571,7 @@ public final class d extends a {
         if (f46a >= 1) {
             b = 176;
             if (f46a >= 3) {
-                c = 200;
+                c = Math.min(Math.max(200, U - 24), Math.max(200, (U * 2) / 3));
             }
         }
         d = b >> 1;

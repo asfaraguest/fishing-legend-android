@@ -1,4 +1,4 @@
-package javax.microedition.lcdui;
+package com.fishinglegend.j2me.lcdui;
 
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;

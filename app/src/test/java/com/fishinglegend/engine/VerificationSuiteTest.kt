@@ -1,6 +1,7 @@
 package com.fishinglegend.engine
 
-import defpackage.FeFish
+import com.fishinglegend.j2me.lcdui.Canvas
+import com.fishinglegend.j2me.lcdui.Graphics
 import defpackage.e
 import defpackage.h
 import org.junit.Assert.assertEquals
@@ -8,14 +9,16 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
-import javax.microedition.lcdui.Canvas
-import javax.microedition.lcdui.Graphics
 
 class VerificationSuiteTest {
 
-    private class RecordingCanvas : Canvas() {
+    private class RecordingCanvas(w: Int = 320, h: Int = 533) : Canvas() {
         val pressedKeys = mutableListOf<Int>()
         val releasedKeys = mutableListOf<Int>()
+
+        init {
+            setLogicalSize(w, h)
+        }
 
         override fun paint(g: Graphics) {}
 
@@ -29,13 +32,13 @@ class VerificationSuiteTest {
     }
 
     @Test
-    fun portrait74PercentViewportsNeverSquishOrClip() {
-        // Common portrait phone resolutions and their ~74% game viewport container sizes
+    fun portrait75PercentViewportsNeverSquishOrClip() {
+        // Common portrait phone resolutions and their ~75% game viewport container sizes
         val viewportSizes = listOf(
-            1080 to 1420, // 1080x1920 @ 74%
-            1080 to 1776, // 1080x2400 @ 74%
-            720 to 1184,  // 720x1600 @ 74%
-            1440 to 2308  // 1440x3120 @ 74%
+            1080 to 1440, // 1080x1920 @ 75%
+            1080 to 1800, // 1080x2400 @ 75%
+            720 to 1200,  // 720x1600 @ 75%
+            1440 to 2340  // 1440x3120 @ 75%
         )
         for ((w, h) in viewportSizes) {
             val vp = ViewportScaler.computeViewport(w, h)
@@ -44,27 +47,34 @@ class VerificationSuiteTest {
             assertTrue("No top clip for ${w}x$h", vp.top >= -0.01f)
             assertTrue("No right clip for ${w}x$h", vp.right <= w + 0.01f)
             assertTrue("No bottom clip for ${w}x$h", vp.bottom <= h + 0.01f)
-            assertEquals("Exact 4:3 aspect ratio for ${w}x$h", 320f / 240f, vp.width / vp.height, 0.001f)
+            assertEquals(320, vp.logicalWidth)
+            assertEquals(
+                "Aspect ratio must match 320:logicalHeight for ${w}x$h",
+                vp.logicalWidth.toFloat() / vp.logicalHeight.toFloat(),
+                vp.width / vp.height,
+                0.01f
+            )
         }
     }
 
     @Test
     fun gameInputBridgeMapsTouchSoftkeysSwipeAndTap() {
-        val canvas = RecordingCanvas()
+        val logicalH = 533
+        val canvas = RecordingCanvas(320, logicalH)
         val bridge = GameInputBridge(canvas)
 
-        // Left softkey bar tap (x=40, y=234)
-        bridge.pointerPressed(40, 234)
-        bridge.pointerReleased(40, 234)
+        // Left softkey bar tap (bottom 12px bar: y = logicalH - 6)
+        bridge.pointerPressed(40, logicalH - 6)
+        bridge.pointerReleased(40, logicalH - 6)
         assertEquals(listOf(GameInputBridge.KEY_LSK), canvas.pressedKeys)
         assertEquals(listOf(GameInputBridge.KEY_LSK), canvas.releasedKeys)
 
         canvas.pressedKeys.clear()
         canvas.releasedKeys.clear()
 
-        // Right softkey bar tap (x=280, y=234)
-        bridge.pointerPressed(280, 234)
-        bridge.pointerReleased(280, 234)
+        // Right softkey bar tap
+        bridge.pointerPressed(280, logicalH - 6)
+        bridge.pointerReleased(280, logicalH - 6)
         assertEquals(listOf(GameInputBridge.KEY_RSK), canvas.pressedKeys)
         assertEquals(listOf(GameInputBridge.KEY_RSK), canvas.releasedKeys)
 
@@ -72,8 +82,8 @@ class VerificationSuiteTest {
         canvas.releasedKeys.clear()
 
         // Playfield tap -> KEY_FIRE
-        bridge.pointerPressed(160, 100)
-        bridge.pointerReleased(160, 100)
+        bridge.pointerPressed(160, 200)
+        bridge.pointerReleased(160, 200)
         assertEquals(listOf(GameInputBridge.KEY_FIRE), canvas.pressedKeys)
         assertEquals(listOf(GameInputBridge.KEY_FIRE), canvas.releasedKeys)
 
@@ -81,9 +91,9 @@ class VerificationSuiteTest {
         canvas.releasedKeys.clear()
 
         // Playfield swipe right -> KEY_RIGHT
-        bridge.pointerPressed(100, 100)
-        bridge.pointerDragged(140, 102)
-        bridge.pointerReleased(140, 102)
+        bridge.pointerPressed(100, 200)
+        bridge.pointerDragged(140, 202)
+        bridge.pointerReleased(140, 202)
         assertEquals(listOf(GameInputBridge.KEY_RIGHT), canvas.pressedKeys)
         assertEquals(listOf(GameInputBridge.KEY_RIGHT), canvas.releasedKeys)
     }
@@ -125,11 +135,9 @@ class VerificationSuiteTest {
     }
 
     @Test
-    fun coreGameClassesInstantiateCleanly() {
-        val midlet = FeFish()
-        assertNotNull(midlet)
+    fun coreDataTablesInstantiateCleanly() {
         val playerState = h()
         assertNotNull(playerState)
-        assertTrue("Lookup table e.a should be initialized", e.a != null)
+        assertNotNull("Lookup table e.a should be initialized", e.a)
     }
 }

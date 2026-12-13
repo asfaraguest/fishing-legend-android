@@ -1,8 +1,8 @@
-package javax.microedition.midlet;
+package com.fishinglegend.j2me.midlet;
 
 import java.util.HashMap;
 import java.util.Map;
-import javax.microedition.io.ConnectionNotFoundException;
+import com.fishinglegend.j2me.io.ConnectionNotFoundException;
 
 public abstract class MIDlet {
     private static final Map<String, String> APP_PROPERTIES = new HashMap<>();
@@ -39,7 +39,8 @@ public abstract class MIDlet {
     }
 
     public String getAppProperty(String key) {
-        return APP_PROPERTIES.get(key);
+        String val = APP_PROPERTIES.get(key);
+        return val != null ? val : "";
     }
 
     public boolean platformRequest(String url) throws ConnectionNotFoundException {

@@ -2,9 +2,9 @@ package defpackage;
 
 import java.io.InputStream;
 import java.util.Random;
-import javax.microedition.lcdui.Graphics;
-import javax.microedition.lcdui.Image;
-import javax.microedition.rms.RecordStore;
+import com.fishinglegend.j2me.lcdui.Graphics;
+import com.fishinglegend.j2me.lcdui.Image;
+import com.fishinglegend.j2me.rms.RecordStore;
 
 /* JADX INFO: loaded from: media_1797144881250_c5eabd6d.jar:a.class */
 public class a implements e {
@@ -228,17 +228,20 @@ public class a implements e {
     /* JADX WARN: Code duplicated, block: B:57:0x009f A[SYNTHETIC] */
     /* JADX WARN: Code duplicated, block: B:58:0x00f9 A[SYNTHETIC] */
     public static final String[] a(String str, int i, int i2) {
+        if (str == null || str.isEmpty()) {
+            return new String[]{""};
+        }
         int i3;
         int i4;
         int i5;
         String[] strArr = new String[defpackage.i.a(str, i, i2)];
         int length = str.length();
         int i6 = 0;
-        int i7 = (i - 1) / defpackage.i.b;
+        int i7 = Math.max(1, (i - 1) / defpackage.i.b);
         int i8 = 0;
         int i9 = 0;
         int i10 = 0;
-        while (i6 <= length) {
+        while (i6 < length) {
             if (str.charAt(i6) == ' ') {
                 i6++;
                 if (i6 >= length) {

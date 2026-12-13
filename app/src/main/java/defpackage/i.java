@@ -1,7 +1,7 @@
 package defpackage;
 
-import javax.microedition.lcdui.Graphics;
-import javax.microedition.lcdui.Image;
+import com.fishinglegend.j2me.lcdui.Graphics;
+import com.fishinglegend.j2me.lcdui.Image;
 
 /* JADX INFO: loaded from: media_1797144881250_c5eabd6d.jar:i.class */
 public final class i {
@@ -125,15 +125,18 @@ public final class i {
     /* JADX WARN: Code duplicated, block: B:37:0x0098 A[SYNTHETIC] */
     /* JADX WARN: Code duplicated, block: B:39:0x0098 A[SYNTHETIC] */
     public static final int a(Graphics graphics, String str, int i, int i2, int i3, int i4, int i5, int i6) {
+        if (str == null || str.isEmpty()) {
+            return 0;
+        }
         int i7;
         int i8;
         a(i5);
         int length = str.length();
         int i9 = 0;
         int i10 = 0;
-        int i11 = (i3 - 1) / b;
+        int i11 = Math.max(1, (i3 - 1) / b);
         int i12 = 0;
-        while (i9 <= length) {
+        while (i9 < length) {
             if (str.charAt(i9) == ' ') {
                 i9++;
                 if (i9 >= length) {
@@ -217,16 +220,19 @@ public final class i {
     /* JADX WARN: Code duplicated, block: B:57:0x008e A[SYNTHETIC] */
     /* JADX WARN: Code duplicated, block: B:58:0x00eb A[SYNTHETIC] */
     public static final int a(String str, int i, int i2) {
+        if (str == null || str.isEmpty()) {
+            return 1;
+        }
         int i3;
         int i4;
         a(i2);
         int length = str.length();
         int i5 = 0;
-        int i6 = (i - 1) / b;
+        int i6 = Math.max(1, (i - 1) / b);
         int i7 = 0;
         int i8 = 0;
         int i9 = 0;
-        while (i5 <= length) {
+        while (i5 < length) {
             if (str.charAt(i5) == ' ') {
                 i5++;
                 if (i5 >= length) {

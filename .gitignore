@@ -7,3 +7,4 @@ local.properties
 .DS_Store
 analysis/extracted/
 analysis/decompiled/
+verification_screenshots/

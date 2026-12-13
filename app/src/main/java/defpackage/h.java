@@ -2,8 +2,8 @@ package defpackage;
 
 import java.io.InputStream;
 import java.util.Vector;
-import javax.microedition.lcdui.Graphics;
-import javax.microedition.lcdui.Image;
+import com.fishinglegend.j2me.lcdui.Graphics;
+import com.fishinglegend.j2me.lcdui.Image;
 
 /* JADX INFO: loaded from: media_1797144881250_c5eabd6d.jar:h.class */
 public final class h {

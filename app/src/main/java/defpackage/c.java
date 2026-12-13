@@ -1,9 +1,9 @@
 package defpackage;
 
-import javax.microedition.io.ConnectionNotFoundException;
-import javax.microedition.lcdui.Canvas;
-import javax.microedition.lcdui.Graphics;
-import javax.microedition.lcdui.Image;
+import com.fishinglegend.j2me.io.ConnectionNotFoundException;
+import com.fishinglegend.j2me.lcdui.Canvas;
+import com.fishinglegend.j2me.lcdui.Graphics;
+import com.fishinglegend.j2me.lcdui.Image;
 
 /* JADX INFO: loaded from: media_1797144881250_c5eabd6d.jar:c.class */
 public final class c extends Canvas implements Runnable {
@@ -141,6 +141,19 @@ public final class c extends Canvas implements Runnable {
         }
         f22a = new i(this);
         f21a = new d();
+        // Initialize logical dimensions deterministically before starting game loop thread
+        e = getWidth();
+        g = getHeight();
+        f = g - 12;
+        defpackage.a.T = e;
+        defpackage.a.U = f;
+        defpackage.a.V = e >> 1;
+        defpackage.a.W = f >> 1;
+        h = f >= 210 ? 4 : 2;
+        defpackage.d.i();
+        defpackage.i.e = e;
+        defpackage.i.f = g;
+        f33c = false;
         defpackage.d.f63b = defpackage.a.c(108);
         defpackage.a.a(f21a);
         f25c = new String[3];
@@ -238,6 +251,11 @@ public final class c extends Canvas implements Runnable {
         }
         if (defpackage.d.f202k) {
             defpackage.d.b(graphics);
+            return;
+        }
+        if (defpackage.d.f49b && defpackage.a.f4a == f21a) {
+            graphics.setColor(16, 32, 99);
+            graphics.fillRect(0, 0, e, g);
             return;
         }
         if (f21a.ad != -8888 && f21a.ad != -7777) {

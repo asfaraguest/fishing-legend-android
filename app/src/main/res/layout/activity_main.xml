@@ -7,14 +7,13 @@
     android:orientation="vertical"
     android:weightSum="100">
 
-    <!-- Dominant Game Viewport (~74% of portrait screen height) -->
+    <!-- Dominant Portrait Game Viewport (~75% of screen height, edge-to-edge) -->
     <FrameLayout
         android:id="@+id/game_viewport_container"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="74"
-        android:background="@color/fl_navy_deep"
-        android:padding="4dp">
+        android:layout_weight="75"
+        android:background="@color/fl_navy_deep">
 
         <com.fishinglegend.engine.GameSurfaceView
             android:id="@+id/game_surface_view"
@@ -29,12 +28,12 @@
             android:focusable="false" />
     </FrameLayout>
 
-    <!-- Compact Ergonomic Virtual Pad (~26% of portrait screen height) -->
+    <!-- Compact Ergonomic Virtual Pad (~25% of screen height) -->
     <com.fishinglegend.ui.VirtualPadView
         android:id="@+id/virtual_pad_view"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="26"
+        android:layout_weight="25"
         android:contentDescription="@string/pad_cd_virtual_pad" />
 
 </LinearLayout>

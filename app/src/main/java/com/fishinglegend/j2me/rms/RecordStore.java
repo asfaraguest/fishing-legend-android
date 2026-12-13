@@ -1,4 +1,4 @@
-package javax.microedition.rms;
+package com.fishinglegend.j2me.rms;
 
 import com.fishinglegend.engine.J2meContext;
 import java.io.DataInputStream;

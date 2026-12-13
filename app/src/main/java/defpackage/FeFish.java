@@ -1,7 +1,7 @@
 package defpackage;
 
-import javax.microedition.lcdui.Display;
-import javax.microedition.midlet.MIDlet;
+import com.fishinglegend.j2me.lcdui.Display;
+import com.fishinglegend.j2me.midlet.MIDlet;
 
 /* JADX INFO: loaded from: media_1797144881250_c5eabd6d.jar:FeFish.class */
 public class FeFish extends MIDlet {

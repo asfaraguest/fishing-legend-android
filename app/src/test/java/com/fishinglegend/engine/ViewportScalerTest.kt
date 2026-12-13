@@ -9,7 +9,7 @@ import org.junit.Test
 class ViewportScalerTest {
 
     @Test
-    fun portraitResolutionsPreserveExact4by3AspectRatioWithoutSquishOrClip() {
+    fun portraitResolutionsFillWidthWithoutSquishOrClip() {
         val resolutions = listOf(
             1080 to 1920,
             1080 to 2400,
@@ -19,31 +19,32 @@ class ViewportScalerTest {
         for ((w, h) in resolutions) {
             val vp = ViewportScaler.computeViewport(w, h)
             assertTrue("Scale must be positive for ${w}x$h", vp.scale > 0f)
+            assertEquals("Logical width must stay 320 for ${w}x$h", 320, vp.logicalWidth)
+            assertTrue("Logical height must be >= 240 for ${w}x$h", vp.logicalHeight >= 240)
             assertTrue("Left must be >= 0 for ${w}x$h", vp.left >= -0.01f)
             assertTrue("Top must be >= 0 for ${w}x$h", vp.top >= -0.01f)
             assertTrue("Right must be <= $w", vp.right <= w + 0.01f)
             assertTrue("Bottom must be <= $h", vp.bottom <= h + 0.01f)
 
-            val aspect = vp.width / vp.height
-            assertEquals("Aspect ratio must be 320/240 for ${w}x$h", 320f / 240f, aspect, 0.001f)
+            val expectedAspect = vp.logicalWidth.toFloat() / vp.logicalHeight.toFloat()
+            val actualAspect = vp.width / vp.height
+            assertEquals("Rendered aspect ratio must match logical 320xH for ${w}x$h", expectedAspect, actualAspect, 0.001f)
         }
     }
 
     @Test
     fun screenToLogicalMapsCenterAndCornersAccurately() {
-        val vp = ViewportScaler.computeViewport(1080, 1920)
-        // Center of viewport should map to (160, 120)
+        val vp = ViewportScaler.computeViewport(1080, 1776)
         val center = ViewportScaler.screenToLogical(
             (vp.left + vp.right) / 2f,
             (vp.top + vp.bottom) / 2f,
             vp
         )
         assertNotNull(center)
-        assertEquals(160, center!!.x)
-        assertEquals(120, center.y)
+        assertEquals(vp.logicalWidth / 2, center!!.x)
+        assertEquals(vp.logicalHeight / 2, center.y)
 
-        // Outside viewport (above top letterbox) should return null
-        val outside = ViewportScaler.screenToLogical(540f, vp.top - 10f, vp)
+        val outside = ViewportScaler.screenToLogical(-10f, 100f, vp)
         assertNull(outside)
     }
 }

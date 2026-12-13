@@ -1,4 +1,4 @@
-package javax.microedition.media;
+package com.fishinglegend.j2me.media;
 
 import android.media.MediaPlayer;
 import com.fishinglegend.engine.J2meContext;
@@ -7,7 +7,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.util.zip.CRC32;
-import javax.microedition.media.control.VolumeControl;
+import com.fishinglegend.j2me.media.control.VolumeControl;
 
 public class Manager {
     public static Player createPlayer(InputStream stream, String type) throws Exception {

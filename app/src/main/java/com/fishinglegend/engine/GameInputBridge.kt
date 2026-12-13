@@ -1,6 +1,6 @@
 package com.fishinglegend.engine
 
-import javax.microedition.lcdui.Canvas
+import com.fishinglegend.j2me.lcdui.Canvas
 import kotlin.math.abs
 
 /**
@@ -19,7 +19,7 @@ class GameInputBridge(private val canvas: Canvas) {
         const val KEY_STAR = 117
         const val KEY_POUND = 106
 
-        private const val SOFTKEY_BAR_Y = 228
+        private const val SOFTKEY_BAR_HEIGHT = 12
         private const val DRAG_THRESHOLD_PX = 14
     }
 
@@ -48,14 +48,15 @@ class GameInputBridge(private val canvas: Canvas) {
         dragDirectionKey = 0
         activePointerKey = 0
 
-        if (logicalY >= SOFTKEY_BAR_Y) {
+        val h = canvas.getHeight()
+        if (logicalY >= h - SOFTKEY_BAR_HEIGHT) {
             activePointerKey = when {
                 logicalX < 107 -> KEY_LSK
                 logicalX >= 214 -> KEY_RSK
                 else -> KEY_FIRE
             }
             canvas.keyPressed(activePointerKey)
-        } else if (logicalX < 64 && logicalY >= 200) {
+        } else if (logicalX < 64 && logicalY >= h - 40) {
             activePointerKey = KEY_STAR
             canvas.keyPressed(activePointerKey)
         }

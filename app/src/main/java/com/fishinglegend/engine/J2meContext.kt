@@ -23,11 +23,32 @@ object J2meContext {
 
     private val datOffsets = ConcurrentHashMap<String, IntArray>()
 
+    @Volatile
+    private var testAssetsDir: File? = null
+
+    @Volatile
+    private var testRmsBaseDir: File? = null
+
     fun init(context: Context) {
         if (appContext == null) {
             appContext = context.applicationContext
             assetScale = detectAssetScale(appContext!!.assets)
             loadDatOffsets(appContext!!.assets)
+        }
+    }
+
+    fun initForTest(assetsDir: File, rmsBaseDir: File) {
+        testAssetsDir = assetsDir
+        testRmsBaseDir = rmsBaseDir
+        val scaleFile = File(assetsDir, "asset_scale.txt")
+        assetScale = if (scaleFile.exists()) {
+            scaleFile.readText().trim().toIntOrNull()?.coerceAtLeast(1) ?: 1
+        } else {
+            1
+        }
+        val manifestFile = File(assetsDir, "asset_manifest.json")
+        if (manifestFile.exists()) {
+            parseDatOffsetsJson(manifestFile.readText())
         }
     }
 
@@ -47,7 +68,12 @@ object J2meContext {
 
     @Throws(IOException::class)
     fun openAsset(path: String): InputStream {
-        return getAssets().open(normalizeAssetPath(path))
+        val norm = normalizeAssetPath(path)
+        val tDir = testAssetsDir
+        if (tDir != null) {
+            return File(tDir, norm).inputStream()
+        }
+        return getAssets().open(norm)
     }
 
     @Throws(IOException::class)
@@ -56,7 +82,8 @@ object J2meContext {
     }
 
     fun getRmsDir(storeName: String): File {
-        val dir = File(requireContext().filesDir, "rms/$storeName")
+        val base = testRmsBaseDir ?: File(requireContext().filesDir, "rms")
+        val dir = File(base, storeName)
         if (!dir.exists()) {
             dir.mkdirs()
         }
@@ -77,6 +104,13 @@ object J2meContext {
     private fun loadDatOffsets(assets: AssetManager) {
         try {
             val jsonText = assets.open("asset_manifest.json").bufferedReader().use { it.readText() }
+            parseDatOffsetsJson(jsonText)
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun parseDatOffsetsJson(jsonText: String) {
+        try {
             val root = JSONObject(jsonText)
             val archives = root.optJSONObject("dat_archives") ?: return
             val keys = archives.keys()

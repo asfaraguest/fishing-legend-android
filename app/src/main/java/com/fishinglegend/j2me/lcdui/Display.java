@@ -1,6 +1,6 @@
-package javax.microedition.lcdui;
+package com.fishinglegend.j2me.lcdui;
 
-import javax.microedition.midlet.MIDlet;
+import com.fishinglegend.j2me.midlet.MIDlet;
 
 public class Display {
     private static final Display INSTANCE = new Display();

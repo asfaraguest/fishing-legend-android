@@ -1,8 +1,11 @@
-package javax.microedition.lcdui;
+package com.fishinglegend.j2me.lcdui;
 
 public abstract class Canvas {
     public static final int LOGICAL_WIDTH = 320;
-    public static final int LOGICAL_HEIGHT = 240;
+    public static final int LOGICAL_HEIGHT = 480;
+
+    private int logicalWidth = LOGICAL_WIDTH;
+    private int logicalHeight = LOGICAL_HEIGHT;
 
     public interface RenderHost {
         void onCanvasRepaint(Canvas canvas);
@@ -14,16 +17,21 @@ public abstract class Canvas {
         this.renderHost = host;
     }
 
+    public void setLogicalSize(int width, int height) {
+        this.logicalWidth = Math.max(320, width);
+        this.logicalHeight = Math.max(240, height);
+    }
+
     public void setFullScreenMode(boolean mode) {
-        // Always fullscreen in logical 320x240 viewport
+        // Always fullscreen in logical 320xH viewport
     }
 
     public int getWidth() {
-        return LOGICAL_WIDTH;
+        return logicalWidth;
     }
 
     public int getHeight() {
-        return LOGICAL_HEIGHT;
+        return logicalHeight;
     }
 
     public void repaint() {

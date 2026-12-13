@@ -1,6 +1,6 @@
-package javax.microedition.media;
+package com.fishinglegend.j2me.media;
 
-import javax.microedition.media.control.VolumeControl;
+import com.fishinglegend.j2me.media.control.VolumeControl;
 
 public interface Player {
     void prefetch() throws Exception;

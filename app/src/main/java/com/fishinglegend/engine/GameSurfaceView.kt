@@ -8,9 +8,9 @@ import android.view.MotionEvent
 import android.view.SurfaceHolder
 import android.view.SurfaceView
 import defpackage.FeFish
-import javax.microedition.lcdui.Canvas as J2meCanvas
-import javax.microedition.lcdui.Display
-import javax.microedition.lcdui.Graphics
+import com.fishinglegend.j2me.lcdui.Canvas as J2meCanvas
+import com.fishinglegend.j2me.lcdui.Display
+import com.fishinglegend.j2me.lcdui.Graphics
 
 /**
  * Native Android SurfaceView hosting the ported J2ME Fishing Legend game.
@@ -71,18 +71,33 @@ class GameSurfaceView @JvmOverloads constructor(
     }
 
     override fun surfaceCreated(holder: SurfaceHolder) {
+        val vp = ViewportScaler.computeViewport(width, height)
         synchronized(surfaceLock) {
             surfaceReady = true
-            currentViewport = ViewportScaler.computeViewport(width, height)
+            currentViewport = vp
         }
+        applyLogicalSize(vp)
         j2meCanvas?.repaint()
     }
 
     override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
+        val vp = ViewportScaler.computeViewport(width, height)
         synchronized(surfaceLock) {
-            currentViewport = ViewportScaler.computeViewport(width, height)
+            currentViewport = vp
         }
+        applyLogicalSize(vp)
         j2meCanvas?.repaint()
+    }
+
+    private fun applyLogicalSize(vp: ViewportRect) {
+        if (vp.logicalHeight <= 0) return
+        val c = j2meCanvas ?: return
+        if (c.getWidth() != vp.logicalWidth || c.getHeight() != vp.logicalHeight) {
+            c.setLogicalSize(vp.logicalWidth, vp.logicalHeight)
+            if (c is defpackage.c) {
+                defpackage.c.f33c = true
+            }
+        }
     }
 
     override fun surfaceDestroyed(holder: SurfaceHolder) {
@@ -111,13 +126,13 @@ class GameSurfaceView @JvmOverloads constructor(
                 androidCanvas.clipRect(
                     0f,
                     0f,
-                    ViewportScaler.LOGICAL_WIDTH.toFloat(),
-                    ViewportScaler.LOGICAL_HEIGHT.toFloat()
+                    vp.logicalWidth.toFloat(),
+                    vp.logicalHeight.toFloat()
                 )
                 val g = Graphics(
                     androidCanvas,
-                    ViewportScaler.LOGICAL_WIDTH,
-                    ViewportScaler.LOGICAL_HEIGHT
+                    vp.logicalWidth,
+                    vp.logicalHeight
                 )
                 canvas.paint(g)
                 androidCanvas.restoreToCount(saveCount)
