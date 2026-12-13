@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fl_bg_abyss"
+    android:orientation="vertical"
+    android:weightSum="100">
+
+    <!-- Dominant Game Viewport (~74% of portrait screen height) -->
+    <FrameLayout
+        android:id="@+id/game_viewport_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="74"
+        android:background="@color/fl_navy_deep"
+        android:padding="4dp">
+
+        <com.fishinglegend.engine.GameSurfaceView
+            android:id="@+id/game_surface_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <com.fishinglegend.ui.TouchOverlay
+            android:id="@+id/touch_overlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clickable="false"
+            android:focusable="false" />
+    </FrameLayout>
+
+    <!-- Compact Ergonomic Virtual Pad (~26% of portrait screen height) -->
+    <com.fishinglegend.ui.VirtualPadView
+        android:id="@+id/virtual_pad_view"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="26"
+        android:contentDescription="@string/pad_cd_virtual_pad" />
+
+</LinearLayout>

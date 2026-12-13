@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.FishingLegend" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/fl_bg_abyss</item>
+        <item name="android:statusBarColor">@color/fl_bg_abyss</item>
+        <item name="android:navigationBarColor">@color/fl_bg_abyss</item>
+        <item name="colorPrimary">@color/fl_dialog_fill</item>
+        <item name="colorPrimaryDark">@color/fl_navy_deep</item>
+        <item name="colorAccent">@color/fl_teal_bright</item>
+    </style>
+</resources>

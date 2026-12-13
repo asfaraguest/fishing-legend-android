@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fishing Legend J2ME UI Palette (from REPORT.md) -->
+    <color name="fl_bg_abyss">#0B1542</color>
+    <color name="fl_navy_deep">#102063</color>
+    <color name="fl_navy_accent">#242A65</color>
+    <color name="fl_dialog_fill">#4859A6</color>
+    <color name="fl_menu_highlight">#21388C</color>
+    <color name="fl_loading_fill">#000084</color>
+
+    <!-- Bevels & Dividers -->
+    <color name="fl_bevel_light">#FFFFFF</color>
+    <color name="fl_bevel_shadow">#000000</color>
+    <color name="fl_divider_muted">#9FA79B</color>
+    <color name="fl_highlight_silver">#CECECE</color>
+
+    <!-- Aquatic, Teal & Gold Accents -->
+    <color name="fl_teal_dark">#085542</color>
+    <color name="fl_teal_bright">#219E84</color>
+    <color name="fl_green_active">#708150</color>
+    <color name="fl_green_glow">#46FF50</color>
+    <color name="fl_gold_rim">#E6B84C</color>
+    <color name="fl_gold_highlight">#F6D678</color>
+    <color name="fl_wood_trim">#5A442A</color>
+</resources>

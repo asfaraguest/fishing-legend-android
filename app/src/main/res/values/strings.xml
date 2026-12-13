@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Fishing Legend</string>
+    <string name="pad_lsk">LSK</string>
+    <string name="pad_rsk">BACK</string>
+    <string name="pad_info">* INFO</string>
+    <string name="pad_pound"># ALT</string>
+    <string name="pad_ok">OK</string>
+    <string name="pad_cd_virtual_pad">Virtual game controller</string>
+</resources>
